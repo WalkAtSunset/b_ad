@@ -1,0 +1,15 @@
+#!name=X (Twitter) 去广告
+#!desc=过滤时间线推广帖，拦截广告域名（需开启 HTTPS 解密）
+
+[Rule]
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN,ads-api.twitter.com,REJECT
+DOMAIN,ads-api.x.com,REJECT
+DOMAIN,analytics.twitter.com,REJECT
+
+[Script]
+# 脚本用本地文件名；如放到自己的 GitHub，把 script-path 换成 raw 链接
+x-noads = type=http-response,pattern=^https:\/\/(api\.(x|twitter)\.com|x\.com\/i\/api)\/graphql\/,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/WalkAtSunset/b_ad/refs/heads/main/x_noads.js
+
+[MITM]
+hostname = %APPEND% api.x.com,api.twitter.com
